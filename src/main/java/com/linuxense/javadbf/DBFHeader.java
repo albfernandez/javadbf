@@ -70,16 +70,16 @@ public class DBFHeader {
 	private static final int DBASE_LEVEL_7 = 4;
 
 	protected DBFHeader() {
+		super();
 		this.signature = SIG_DBASE_III;
 		this.terminator1 = 0x0D;
+		setModificationDate(null);
 	}
 
 	
 	void read( DataInput dataInput, Charset charset, boolean showDeletedRows) throws IOException {
 
 		this.signature = dataInput.readByte(); /* 0 */
-
-
 
 		this.year = dataInput.readByte();      /* 1 */
 		this.month = dataInput.readByte();     /* 2 */
@@ -204,11 +204,6 @@ public class DBFHeader {
 	void write(DataOutput dataOutput) throws IOException {
 		dataOutput.writeByte(this.signature); /* 0 */
 
-		Calendar calendar = Calendar.getInstance();
-		this.year = (byte) (calendar.get(Calendar.YEAR) - 1900);
-		this.month = (byte) (calendar.get(Calendar.MONTH) + 1);
-		this.day = (byte) (calendar.get(Calendar.DAY_OF_MONTH));
-
 		dataOutput.writeByte(this.year); /* 1 */
 		dataOutput.writeByte(this.month); /* 2 */
 		dataOutput.writeByte(this.day); /* 3 */
@@ -288,7 +283,7 @@ public class DBFHeader {
 	 * @return The year the file was created
 	 */
 	public int getYear() {
-		return 1900 + this.year;
+		return 1900 + (this.year & 0xFF);
 	}
 	/**
 	 *
@@ -315,7 +310,7 @@ public class DBFHeader {
 		}
 		try {
 			Calendar calendar = Calendar.getInstance();
-			calendar.set(this.year, this.month, this.day, 0, 0, 0);
+			calendar.set(getYear(), getMonth() - 1, getDay(), 0, 0, 0);
 			calendar.set(Calendar.MILLISECOND, 0);
 			return calendar.getTime();
 		}
@@ -344,5 +339,23 @@ public class DBFHeader {
 	 */
 	public void setSupportExtendedCharacterFields(boolean supportExtendedCharacterFields) {
 		this.supportExtendedCharacterFields = supportExtendedCharacterFields;
+	}
+	
+	private final void setModificationDate(Calendar c) {
+		Calendar calendar = c;
+		if (c == null) {
+			calendar = Calendar.getInstance();
+		}
+		int y = calendar.get(Calendar.YEAR) - 1900;
+		if (y < 1) {
+			y = 1;
+		}
+		if (y > 255) {
+			y = 255;
+		}
+		
+		this.year = (byte) y;
+		this.month = (byte) (calendar.get(Calendar.MONTH) + 1);
+		this.day = (byte) (calendar.get(Calendar.DAY_OF_MONTH));
 	}
 }
