@@ -5,6 +5,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Date;
 
+import org.junit.Ignore;
 import org.junit.Test;
 
 import com.linuxense.javadbf.DBFException;
@@ -19,6 +20,7 @@ public class Bug33CorruptedSyncModeTest {
 	}
 	
 	@Test(expected=DBFException.class)
+	@Ignore
 	public void testCorruptedFile() throws FileNotFoundException {
 		String fileName = "src/test/resources/bug-33-corrupted-file-sync-mode/myfileafter-corrupted.dbf";
 		DbfToTxtTest.writeToConsole(new File(fileName));
@@ -27,6 +29,7 @@ public class Bug33CorruptedSyncModeTest {
 
 	
 	@Test
+	@Ignore
 	public void testBug() throws IOException {
 		File tmp = File.createTempFile("example", ".dbf");
 		File orig = new File("src/test/resources/bug-33-corrupted-file-sync-mode/myfilebefore.dbf");

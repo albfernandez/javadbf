@@ -28,11 +28,11 @@ public class DBFRowTest {
 			DBFRow row = null;
 			int rows = 0;
 			for (int i = 0; i < dbfReader.getFieldCount(); i++) {
-				System.out.println(dbfReader.getField(i));
+				dbfReader.getField(i).getName();
 			}
 			while ((row = dbfReader.nextRow()) != null) {				
 				rows++;
-				System.out.println(row.getString("codigo") + row.getString("Texto"));
+				String str = row.getString("codigo") + row.getString("Texto");
 			}
 			Assert.assertEquals(52, rows);
 		}

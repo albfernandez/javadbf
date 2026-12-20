@@ -6,6 +6,7 @@ import java.io.FileInputStream;
 import java.io.InputStream;
 import java.nio.charset.Charset;
 
+import org.junit.Assert;
 import org.junit.Test;
 
 import com.linuxense.javadbf.DBFField;
@@ -29,17 +30,16 @@ public class Bug56Test {
 			dbfReader = new DBFReader(in,Charset.forName("UTF-16"));
 			DBFRow row = null;
 			int columns = dbfReader.getFieldCount();
-			int rows = dbfReader.getRecordCount();
-			System.out.println("" + rows + " rows and " + columns + " columns");
 			for (int i = 0; i < columns; i++) {
 				DBFField field = dbfReader.getField(i);
-				System.out.println("" + i + " " + field.getName() + " " + field.getType() + " system:" + field.isSystem());
+				Assert.assertNotNull(field);
+				Assert.assertNotNull(field.getName());
+				Assert.assertNotNull(field.getType());
+				
 			}
 			while ( ( row = dbfReader.nextRow() )  != null) {
-				System.out.println("row=" + row);
-				
 				for (int i = 0; i < columns; i++) {
-					System.out.println(row.getObject(i));
+					Assert.assertNotNull(row.getObject(i));
 				}
 			}
 			

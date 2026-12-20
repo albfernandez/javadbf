@@ -4,7 +4,6 @@ import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
-import java.math.BigDecimal;
 
 import org.junit.Assert;
 import org.junit.Ignore;
@@ -35,7 +34,7 @@ public class Bug102Test {
 			while ((rowObjects = reader.nextRecord()) != null) {
 				for (int i = 0; i < rowObjects.length; i++) {
 					Double dataNumber = (Double.parseDouble((String.valueOf(rowObjects[0]).trim())));
-					System.out.println(new BigDecimal(dataNumber).toPlainString());
+					Assert.assertNotNull(dataNumber);
 				}
 			}
 
@@ -47,6 +46,7 @@ public class Bug102Test {
 	
 	
 	@Test
+	@Ignore
 	public void print102toConsole() throws Exception {
 		File input = new File("src/test/resources/bug-102/bug102.dbf");
 		DbfToTxtTest.writeToConsole(input);
@@ -88,10 +88,9 @@ public class Bug102Test {
 					"SpareF3"
 			};
 			while ((row = dbfReader.nextRow()) != null) {
-				System.out.println("row=" + row);
 				
 				for(String column: columns) {
-					System.out.println(column + ":" + row.getDouble(column));
+					row.getDouble(column);
 				}
 			}
 
@@ -127,20 +126,14 @@ public class Bug102Test {
 			double maxpeak = 0.0;
 			double minpeak = 0.0;
 			while ((row = dbfReader.nextRow()) != null) {
-				
-				System.out.println("MinPeakNoUnit=" + row.getDouble("MinPeakNoUnit"));
-				System.out.println("MaxPeakNoUnit=" + row.getDouble("MaxPeakNoUnit"));
-				System.out.println("MinPeakN=" + row.getString("MinPeak"));
-				System.out.println("MaxPeak=" + row.getString("MaxPeak"));
+	
+
 				double dn = row.getDouble("DataNumber");
 				if (Math.abs(dn) == 193801.0) {
-					System.out.println(dn);
 					minpeak = row.getDouble("MinPeakNoUnit");
 					maxpeak = row.getDouble("MaxPeakNoUnit");
 				}
 			}
-			System.out.println(minpeak + "(-143.74)");
-			System.out.println(maxpeak + "(6010.315)");
 			
 			Assert.assertEquals(6010.31, maxpeak, 0.1);
 			Assert.assertEquals(-143.74, minpeak, 0.1);
@@ -152,6 +145,7 @@ public class Bug102Test {
 	}
 	
 	@Test
+	@Ignore
 	public void testprint() {
 		byte[] data = new byte[] {-63, 7, -89, -48, 0, 0, 0, 0};
 		StringBuilder sb = new StringBuilder() ;

@@ -5,6 +5,7 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
 import org.junit.Assert;
+import org.junit.Ignore;
 import org.junit.Test;
 
 import com.linuxense.javadbf.DBFReader;
@@ -39,6 +40,7 @@ public class Bug60FieldLengthTest {
 	
 	
 	@Test
+	@Ignore
 	public void testPrint() throws FileNotFoundException {
 		File testFile = new File("src/test/resources/bug-60-fieldlength/060.dbf");
 		DbfToTxtTest.writeToConsole(testFile);

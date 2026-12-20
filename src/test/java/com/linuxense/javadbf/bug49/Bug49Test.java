@@ -27,21 +27,15 @@ public class Bug49Test {
 			dbfReader = new DBFReader(in);
 			int fieldCount = dbfReader.getFieldCount();
 			DBFRow row = null;
-			int count=0;
 			while ( ( row = dbfReader.nextRow() )  != null) {
-				count++;
-				System.out.println("record:" + count);
 				for (int i = 0; i < fieldCount; i++) {
-					System.out.print(dbfReader.getField(i).getName() + " = " );
-					System.out.println(row.getObject(i));
+					row.getObject(i);
 				}
-				System.out.println("");
 			}			
 		}
 		finally {
 			DBFUtils.close(dbfReader);
 			DBFUtils.close(in);
 		}
-		
 	}
 }

@@ -20,7 +20,6 @@ public class DBCDATASUSTest {
 	
 	@Test
 	public void testSidsBDF() throws FileNotFoundException {
-		System.out.println("---- DBF ---");;
 		File file = new File("src/test/resources/dbc-files/sids.dbf");
 		DBFReader reader = null;
 		try {
@@ -33,7 +32,7 @@ public class DBCDATASUSTest {
 			
 			int count = 0;
 			while ( (row = reader.nextRow()) != null) {	
-				System.out.println(row.getString(0));
+				row.getString(1);
 				count++;
 			}
 			Assert.assertEquals(100, count);
@@ -52,7 +51,6 @@ public class DBCDATASUSTest {
 		File file = new File("src/test/resources/dbc-files/sids.dbc");
 		DBCDATASUSReader reader = null;
 		try {
-			System.out.println("---- DBC ---");;
 			reader = new DBCDATASUSReader(new BufferedInputStream(new FileInputStream(file)));
 			DBFHeader header = reader.getHeader();
 			Assert.assertEquals("PERIMETER", header.fieldArray[1].getName());
@@ -61,8 +59,8 @@ public class DBCDATASUSTest {
 			DBFRow row = null;
 			
 			int count = 0;
-			while ( (row = reader.nextRow()) != null) {	
-				System.out.println(row.getString(0));
+			while ( (row = reader.nextRow()) != null) {
+				row.getString(1);
 				count++;
 			}
 			Assert.assertEquals(100, count);
@@ -76,7 +74,6 @@ public class DBCDATASUSTest {
 	
 	@Test
 	public void testsStormDBF() throws FileNotFoundException {
-		System.out.println("---- DBF ---");;
 		File file = new File("src/test/resources/dbc-files/storm.dbf");
 		DBFReader reader = null;
 		try {
@@ -89,7 +86,7 @@ public class DBCDATASUSTest {
 			
 			int count = 0;
 			while ( (row = reader.nextRow()) != null) {	
-				System.out.println(row.getString(1));
+				row.getString(1);
 				count++;
 			}
 			Assert.assertEquals(100, count);
@@ -105,7 +102,6 @@ public class DBCDATASUSTest {
 		File file = new File("src/test/resources/dbc-files/storm.dbc");
 		DBCDATASUSReader reader = null;
 		try {
-			System.out.println("---- DBC ---");;
 			reader = new DBCDATASUSReader(new BufferedInputStream(new FileInputStream(file)));
 			DBFHeader header = reader.getHeader();
 			Assert.assertEquals("COUNTYNAME", header.fieldArray[1].getName());
@@ -115,7 +111,7 @@ public class DBCDATASUSTest {
 			
 			int count = 0;
 			while ( (row = reader.nextRow()) != null) {	
-				System.out.println(row.getString(1));
+				row.getString(1);
 				count++;
 			}
 			Assert.assertEquals(100, count);
@@ -170,8 +166,5 @@ public class DBCDATASUSTest {
 		finally {
 			DBFUtils.close(in);;
 		}
-		
-		
 	}
-
 }
