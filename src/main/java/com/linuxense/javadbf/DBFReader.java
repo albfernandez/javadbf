@@ -177,7 +177,7 @@ public class DBFReader extends DBFBase implements Closeable {
 	 * @param in  the InputStream where the data is read from.
 	 */
 	public DBFReader(InputStream in) {
-		this(in,null,false);
+		this(in, null, false);
 	}
 
 	/**
@@ -192,7 +192,7 @@ public class DBFReader extends DBFBase implements Closeable {
 	 * @param showDeletedRows can be used to identify records that have been deleted.
 	 */
 	public DBFReader(InputStream in, Boolean showDeletedRows) {
-		this(in,null, showDeletedRows != null && showDeletedRows.booleanValue());
+		this(in, null, showDeletedRows != null && showDeletedRows.booleanValue());
 	}
 	
 	/**
@@ -207,7 +207,7 @@ public class DBFReader extends DBFBase implements Closeable {
 	 * @param showDeletedRows can be used to identify records that have been deleted.
 	 */
 	public DBFReader(InputStream in, boolean showDeletedRows) {
-		this(in,null, showDeletedRows);
+		this(in, null, showDeletedRows);
 	}
 
 	/**

@@ -542,6 +542,11 @@ public class DBFWriter extends DBFBase implements java.io.Closeable {
 		return this.raf;
 	}
 
+	protected void setModificationDate(Calendar c) {
+		this.header.setModificationDate(c);
+	}
+
+
 
 	/**
 	 * Writes the set data to the OutputStream.
