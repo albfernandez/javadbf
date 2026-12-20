@@ -202,8 +202,9 @@ public class DBFHeader {
 	}
 
 	void write(DataOutput dataOutput) throws IOException {
+		setModificationDate(null);
+		
 		dataOutput.writeByte(this.signature); /* 0 */
-
 		dataOutput.writeByte(this.year); /* 1 */
 		dataOutput.writeByte(this.month); /* 2 */
 		dataOutput.writeByte(this.day); /* 3 */
