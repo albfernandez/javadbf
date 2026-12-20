@@ -23,7 +23,6 @@ public class Bug140Year2028Test {
 	
 	@ParameterizedTest
 	@ValueSource(ints = {2026, 2027, 2028, 2029, 2030})		
-	
 	public void testModificationDateHeader(int year) throws Exception {
 		File srcDir = new File("src/test/resources/bug-140-year-2028");
 		File file = new File(srcDir, "date_" + year + ".dbf");
